@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="ko">
+<head><script type='text/javascript' nonce='GBsFqc8hxCuMCQUyGbNs9A==' src='https://contribution.usercontent.google.com/S7eNPGKtG11VbLQnzT4ZuC_39ZTfRRZDU5-l5ool40ssKofoSdVmnisdl6zOqqFfJE-fwCoNNqPtL0GjJz3kRRLDpTDDc8ZSDGHoI-oEuPnzM1RYMQHHujGW4nG1IdEARsFFv2K-NL94o8jxWARNqkdKn4mXAV-RY39PdQTw_IWMAoQiRqLstL6dOcmoBOTgcSxIuk5YbTS4bi4Y59Cpg7Ofy0zK9eVjgMQcEVT-vGLdFLtp7zHxAfbtwz1ydK0NMlmfPov1S-p76-HRYCfI7_IhAXJrhlp_Ur8W9jPzisfS5oMRPL-OdDQAyaRQRnEW3OC00aRjnUHOCDdACPwQYOFCuuTA5IWZp-FN9Azf7ity1ERm5SggyGNF9ZP7vwsg3hhyDoBZnSZeloVzZJ-Lcjrggve19j3b7Ayyo6CW4yV0u4PbszJ0awi4UlwFcBwYiwO478lZxCo5kfDMCCcsdkZ99VB_dSsXhaP7mf_d02c6AbQGLo6lQNbVUZO2A_OVxV9z7dxKKxKy_J0ZWfMSgfEVkNI8W2Gpz4gZYg0MuvvcxRweBDdPgciyjeDaCUAFDydTTdMrTARN-D4l27Ccjkz9AeMSpc3Lx1kM33mS46f2dj_MRjudhCejlPVgVt7cSkkVGDuEfJxSk3oeM01Y8CtgPczI8rDSHRiTtoYUGtFJrPPBtTSLS_QhPziKh5Ys7SttGfFdbwIPOkFNUw'></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>나에게 필요한 다음 페이지</title>
+  <!-- Load Tailwind CSS and Noto Sans KR font for clean Korean editorial typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <script>
+    // Configure Tailwind with calm sage/mint green accents and warm cream/ivory canvas tokens
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#faf9f4',
+            sage: {
+              DEFAULT: '#2f6f62',
+              dark: '#1f4d44',
+              soft: '#eef6f3',
+              tint: '#e4f0ea',
+              border: '#d6e7df',
+              watermark: '#9ec3b8',
+            },
+            ink: {
+              DEFAULT: '#18222f',
+              body: '#334155',
+              muted: '#64748b',
+            },
+          },
+          boxShadow: {
+            card: '0 6px 24px rgba(24, 34, 47, 0.045)',
+            cardHover: '0 12px 30px rgba(24, 34, 47, 0.08)',
+            pill: '0 8px 22px rgba(24, 34, 47, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #faf9f4;
+      color: #18222f;
+      overflow-x: hidden;
+    }
+
+    /* Soft mint-to-cream hero gradient matching the reference flow */
+    .hero-gradient {
+      background: linear-gradient(115deg, #dff1ec 0%, #edf7f3 48%, #faf4e4 100%);
+    }
+
+    /* Subtle grid / band alternation across numbered sections */
+    .section-band-ivory {
+      background-color: #faf9f4;
+    }
+
+    .section-band-sage {
+      background-color: #f2f7f5;
+    }
+
+    /* Smooth accordion reveal for '자세히 보기' panels */
+    .detail-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      opacity: 0;
+    }
+
+    .detail-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .detail-panel-inner {
+      overflow: hidden;
+    }
+
+    /* Subtle floating animation on the hero book illustration */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: rotate(-4deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(-3deg) translateY(-5px);
+      }
+    }
+
+    .book-float {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .book-float,
+      .detail-panel {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-sage-tint selection:text-sage-dark">
+  <!-- Top Sticky Header Bar -->
+  <header class="sticky top-0 z-40 border-b border-black/5 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="inline-flex items-center gap-2 rounded-xl px-2 py-1 text-sm font-bold tracking-tight text-ink transition hover:text-sage sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sage-tint text-base font-extrabold text-sage" aria-hidden="true">✳</span>
+        <span>나에게 필요한 다음 페이지</span>
+      </a>
+
+      <!-- Desktop Navigation Links to Sections 01 - 05 -->
+      <nav aria-label="주요 섹션 이동" class="hidden items-center gap-5 text-[13px] font-medium text-ink-muted lg:flex">
+        <a href="#sec-01" class="rounded-lg px-2 py-1.5 transition hover:bg-sage-soft hover:text-sage">학업·검정고시</a>
+        <a href="#sec-02" class="rounded-lg px-2 py-1.5 transition hover:bg-sage-soft hover:text-sage">대학 진학·입시</a>
+        <a href="#sec-03" class="rounded-lg px-2 py-1.5 transition hover:bg-sage-soft hover:text-sage">진로·직업</a>
+        <a href="#sec-04" class="rounded-lg px-2 py-1.5 transition hover:bg-sage-soft hover:text-sage">교육·문화 활동</a>
+        <a href="#sec-05" class="rounded-lg px-2 py-1.5 transition hover:bg-sage-soft hover:text-sage">지원·상담</a>
+      </nav>
+
+      <!-- Right Top Admin Auth & Edit Controls -->
+      <div class="flex items-center gap-2">
+        <button id="admin-auth-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-ink-body transition hover:border-sage-border hover:bg-sage-soft hover:text-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+          <span aria-hidden="true">🔒</span>
+          <span>관리자 인증</span>
+        </button>
+
+        <button id="edit-mode-btn" type="button" aria-pressed="false" class="hidden items-center gap-1.5 rounded-full border border-sage-border bg-sage-soft px-3.5 py-1.5 text-xs font-bold text-sage transition hover:bg-sage-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+          <span id="edit-mode-icon" aria-hidden="true">✎</span>
+          <span id="edit-mode-label">내용 수정</span>
+        </button>
+
+        <button id="reset-data-btn" type="button" class="hidden rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+          초기화
+        </button>
+
+        <button id="admin-logout-btn" type="button" class="hidden rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-ink-muted transition hover:border-slate-300 hover:bg-slate-100 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+          인증 해제
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Mode Status Banner (Visible only to authenticated admin in edit mode) -->
+    <div id="edit-banner" class="hidden border-t border-sage-border bg-sage-soft/95">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-sage-dark sm:px-6 lg:px-8">
+        <p class="font-medium">
+          <span class="font-bold">관리자 수정 모드 켜짐:</span> 카드 제목, 설명, 질문/답변, 출처·날짜 및 이동 링크(URL)를 수정할 수 있습니다. 변경 내용은 자동 저장됩니다.
+        </p>
+        <span id="save-status-text" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-sage shadow-sm">
+          자동 저장됨
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Password Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sage">ADMIN ACCESS</p>
+          <h2 id="admin-modal-title" class="mt-1 text-lg font-extrabold text-ink">관리자 인증</h2>
+        </div>
+        <button id="admin-modal-close" type="button" aria-label="인증 창 닫기" class="rounded-lg px-2 py-1 text-sm font-bold text-ink-muted transition hover:bg-slate-100 hover:text-ink">
+          ✕
+        </button>
+      </div>
+
+      <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+        관리자 비밀번호를 입력해야 콘텐츠 수정 및 링크 설정 기능을 사용할 수 있습니다.
+      </p>
+
+      <form id="admin-auth-form" class="mt-4 space-y-3">
+        <div>
+          <label for="admin-password-input" class="mb-1 block text-xs font-bold text-ink-body">
+            관리자 비밀번호
+          </label>
+          <input id="admin-password-input" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink transition focus:border-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage/30"/>
+          <p id="admin-auth-error" class="mt-1.5 hidden text-xs font-semibold text-rose-600">
+            비밀번호가 올바르지 않습니다.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="admin-modal-cancel" type="button" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-ink-muted transition hover:bg-slate-50">
+            취소
+          </button>
+          <button type="submit" class="rounded-xl bg-sage px-4 py-2 text-xs font-bold text-white transition hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-sage">
+            인증하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero Banner -->
+    <section aria-labelledby="hero-heading" class="hero-gradient border-b border-black/5">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-20">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7">
+          <p class="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted sm:text-xs">
+            YOUR NEXT PAGE · 나의 다음 선택을 위한 안내
+          </p>
+          <h1 id="hero-heading" class="mb-5 text-4xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
+            나에게 필요한<br/>
+            <span class="text-sage">다음 페이지</span>
+          </h1>
+          <p class="mb-2 text-base font-bold text-ink sm:text-lg">
+            필요한 정보가 필요한 순간에 닿을 수 있도록
+          </p>
+          <p class="mb-7 max-w-lg text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+            학교 밖에서도 선택할 수 있는 길은 다양합니다. 지금 나에게 필요한 정보를 찾아보세요.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#find-your-way" class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white shadow-pill transition hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2">
+              <span>정보 탐색 시작하기</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Illustration: Mint Circle, Tilted Two-Page Book & Floating Tag -->
+        <div class="relative flex items-center justify-center py-4 lg:col-span-5">
+          <!-- Decorative Sparkles -->
+          <span class="pointer-events-none absolute left-6 top-3 text-xl text-sage/60 sm:left-12" aria-hidden="true">✦</span>
+          <span class="pointer-events-none absolute right-8 top-2 text-2xl text-amber-400/80 sm:right-12" aria-hidden="true">✳</span>
+
+          <!-- Circular Mint Backdrop -->
+          <div class="relative flex h-60 w-60 items-center justify-center rounded-full bg-[#c9e7df] sm:h-72 sm:w-72">
+            <!-- Tilted Two-Page Book -->
+            <div class="book-float grid h-40 w-52 grid-cols-2 overflow-hidden rounded-xl border border-slate-900/10 bg-white shadow-xl sm:h-44 sm:w-60">
+              <div class="flex flex-col justify-between bg-[#e8f4f0] p-3.5 sm:p-4">
+                <span class="text-[10px] font-semibold tracking-wider text-sage">PAGE 01</span>
+                <p class="text-sm font-extrabold leading-snug text-ink sm:text-base">
+                  나의<br/>가능성
+                </p>
+              </div>
+              <div class="flex flex-col justify-between border-l border-slate-200/80 bg-[#fbfaf5] p-3.5 sm:p-4">
+                <span class="text-[10px] font-semibold tracking-wider text-ink-muted">NEXT</span>
+                <p class="text-sm font-extrabold leading-snug text-sage sm:text-base">
+                  다음<br/>페이지 ↗
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Pill Tag -->
+          <div class="pill-badge absolute -bottom-1 right-2 inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-4 py-2 text-xs font-bold text-ink shadow-pill sm:bottom-1 sm:right-4 sm:text-[13px]">
+            <span>내 속도로, 내 방향으로</span>
+            <span class="text-sage" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIND YOUR WAY 5-Topic Quick Selector Strip -->
+    <section id="find-your-way" aria-labelledby="quick-way-heading" class="section-band-ivory border-b border-black/5 py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+          FIND YOUR WAY
+        </p>
+        <h2 id="quick-way-heading" class="mb-2 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+          지금 궁금한 것부터 살펴보세요
+        </h2>
+        <p class="mb-8 text-sm text-ink-muted sm:text-[15px]">
+          정해진 순서는 없어요. 나에게 필요한 주제를 골라 시작해 보세요.
+        </p>
+
+        <!-- 5 Pastel-Tinted Topic Cards -->
+        <div id="quick-topic-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"></div>
+      </div>
+    </section>
+
+    <!-- Numbered Sections 01 to 05 Container -->
+    <div id="sections-container"></div>
+  </main>
+
+  <!-- Calm Footer -->
+  <footer class="border-t border-black/5 bg-white py-10">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <div>
+        <p class="font-bold text-ink">✳ 나에게 필요한 다음 페이지</p>
+        <p class="mt-1">학교 밖 청소년과 새로운 길을 탐색하는 이들을 위한 주제별 정보 안내 페이지입니다.</p>
+      </div>
+      <p class="text-[11px] text-ink-muted">
+        세부 일정, 모집요강 및 지원 조건은 각 기관의 공식 안내를 통해 반드시 재확인해 주세요.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'next_page_guide_custom_data_v2';
+    const ADMIN_SESSION_KEY = 'next_page_guide_admin_verified_v1';
+    const ADMIN_PASSCODE = 'A*B(C)D';
+
+    let isAdminAuthenticated = false;
+    let isEditMode = false;
+    let activeEditCardId = null;
+    let pendingTargetCardId = null;
+
+    function makeDefaultQaItems(whatIsIt, whoCanUse, howToApply, whereToCheck) {
+      return [
+        { id: 'q-what', question: '어떤 제도인가요?', answer: whatIsIt },
+        { id: 'q-who', question: '누가 이용할 수 있나요?', answer: whoCanUse },
+        { id: 'q-how', question: '어떻게 신청하거나 확인하나요?', answer: howToApply },
+        { id: 'q-where', question: '어디에서 자세히 확인하나요?', answer: whereToCheck },
+      ];
+    }
+
+    function generateQuestionId() {
+      return `q-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    const DEFAULT_PAGE_SECTIONS = [
+      {
+        id: 'sec-01',
+        code: '01',
+        eyebrow: 'LEARNING / 01',
+        title: '학업·검정고시',
+        subtitle: '학업을 이어가는 다양한 방법을 살펴보세요.',
+        quickDesc: '학력을 취득하고 학업을 이어가는 방법',
+        quickTint: {
+          cardBg: 'bg-[#f4faf8]',
+          cardBorder: 'border-[#cde4dc]',
+          iconBg: 'bg-[#d9efe7]',
+          iconText: 'text-[#2f6f62]',
+          iconPath: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+        },
+        bandClass: 'section-band-ivory',
+        notice: null,
+        cards: [
+          {
+            id: 'ged-guide',
+            title: '검정고시 안내',
+            summary: '응시 자격, 시험 일정, 시험 과목을 확인하는 출발점',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '초졸·중졸·고졸 학력 취득을 위한 검정고시 제도의 기본 구조와 시험 운영 개요를 확인하는 항목입니다.',
+              '학력 취득을 희망하는 응시 대상자별 세부 자격 기준은 해당 회차 공고문을 기준으로 확인하세요.',
+              '연간 시행 일정과 시험 과목, 면제 기준 등 주요 안내 사항을 공고에서 미리 확인하세요.',
+              '시·도교육청 검정고시 공고 및 안내 페이지 확인 예정'
+            ),
+          },
+          {
+            id: 'ged-application',
+            title: '원서 접수',
+            summary: '접수 방법, 제출 서류, 접수처를 미리 확인해요',
+            defaultOpen: true,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '검정고시 원서 접수 절차를 살펴보는 항목입니다.',
+              '응시 대상 및 제출 서류는 공식 공고를 기준으로 확인하세요.',
+              '접수 기간과 온라인·현장 접수 방법을 공고에서 확인하세요.',
+              '시·도교육청 원서 접수 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'ged-prep',
+            title: '시험 준비',
+            summary: '학습 자료, 기출문제, 온라인 강의를 찾아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '과목별 출제 경향 파악과 자습에 활용할 수 있는 학습 자료 및 강의 채널을 탐색하는 항목입니다.',
+              '독학 또는 보충 학습을 통해 검정고시를 준비하는 학습자 누구나 참고할 수 있습니다.',
+              '자신에게 맞는 과목별 교재·기출문제·무료/유료 강의를 선택해 학습 계획을 세워보세요.',
+              '공공 학습 플랫폼 및 시·도교육청 안내 자료 확인 예정'
+            ),
+          },
+          {
+            id: 'ged-support',
+            title: '학습 지원',
+            summary: '검정고시 대비 프로그램과 학습 지원기관을 알아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '멘토링, 교재 지원, 학습 공간 및 검정고시 대비반 등 지역 기반 학습 지원 서비스를 살펴보는 항목입니다.',
+              '대상 연령 및 거주 지역별 지원 자격은 각 운영 기관의 모집 안내를 확인하세요.',
+              '관심 있는 기관의 모집 기간과 신청 방법을 확인한 뒤 문의 또는 접수하세요.',
+              '지역 청소년지원센터 및 교육지원청 학습 지원 안내 확인 예정'
+            ),
+          },
+        ],
+      },
+      {
+        id: 'sec-02',
+        code: '02',
+        eyebrow: 'UNIVERSITY / 02',
+        title: '대학 진학·입시',
+        subtitle: '학교 밖에서도 대학으로 가는 길을 알아보세요.',
+        quickDesc: '학교 밖에서도 대학으로 가는 길',
+        quickTint: {
+          cardBg: 'bg-[#fdf8ec]',
+          cardBorder: 'border-[#efe1be]',
+          iconBg: 'bg-[#f6e8c3]',
+          iconText: 'text-[#8a651a]',
+          iconPath: 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222',
+        },
+        bandClass: 'section-band-sage',
+        notice: {
+          title: '꼭 확인해 주세요',
+          body: '대학마다 지원 가능한 전형과 검정고시 성적 반영 방식이 다릅니다. 특정 전형을 공통으로 적용하지 말고, 지원하려는 대학의 해당 연도 공식 모집요강을 반드시 확인하세요.',
+        },
+        cards: [
+          {
+            id: 'uni-path',
+            title: '대학 진학 경로',
+            summary: '검정고시 이후 대학 진학 방법을 탐색해요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '검정고시 합격 이후 수시·정시 등 주요 대입 경로와 준비 일정을 큰 틀에서 파악하는 항목입니다.',
+              '고졸 검정고시 합격자 또는 합격 예정자로 대학 진학을 준비하는 수험생이 활용할 수 있습니다.',
+              '희망 전공과 진학 시기를 정한 뒤 수시·정시 전형 일정을 비교해 준비하세요.',
+              '대입정보포털 및 각 대학 입학처 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'uni-track',
+            title: '대학별 전형',
+            summary: '학교 밖 청소년이 지원 가능한 전형을 확인해요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '학생부종합·교과·실기·기회균형 등 대학별로 검정고시 출신 지원자가 활용할 수 있는 전형을 살펴보는 항목입니다.',
+              '전형별 지원 자격과 서류 제출 요건은 대학 및 모집단위별로 다르므로 개별 확인이 필요합니다.',
+              '지원하려는 대학의 입학전형 시행계획과 모집요강에서 지원 가능 전형을 대조해 보세요.',
+              '지원 희망 대학 입학처 공식 모집요강 확인 예정'
+            ),
+          },
+          {
+            id: 'uni-score',
+            title: '검정고시 성적',
+            summary: '대학별 성적 반영 방법을 비교해요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '검정고시 평균 점수 환산 방식, 최저학력기준 적용 여부, 비교내신/환산점수 산출 기준을 비교하는 항목입니다.',
+              '검정고시 성적을 보유하거나 응시 예정인 대입 지원자가 활용할 수 있습니다.',
+              '대학별 입학전형 선행학습영향평가 또는 모집요강에 안내된 성적 산출 방식을 확인하세요.',
+              '각 대학 입학처 성적 반영 안내 및 모집요강 확인 예정'
+            ),
+          },
+          {
+            id: 'uni-guide',
+            title: '모집요강',
+            summary: '지원 연도의 공식 모집요강을 찾아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '원서 접수 일정, 제출 서류 목록, 면접/실기 일정 등 최종 기준이 되는 공식 모집요강을 확인하는 항목입니다.',
+              '해당 연도 수시 또는 정시 모집에 지원하려는 모든 수험생이 필수로 확인해야 합니다.',
+              '지원 연도와 모집 시기(수시/정시)에 맞는 최신 모집요강 원문을 내려받아 세부 조건을 점검하세요.',
+              '지원 대학 입학처 공식 홈페이지 모집요강 확인 예정'
+            ),
+          },
+          {
+            id: 'uni-counsel',
+            title: '입시 상담',
+            summary: '대학 입학처와 공식 상담 경로를 알아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '전형 문의, 서류 준비, 입학상담 프로그램 등 공식 입시 상담 창구를 알아보는 항목입니다.',
+              '진학 준비 과정에서 구체적인 전형 안내나 상담이 필요한 지원자 및 보호자입니다.',
+              '대학 입학처 전화·온라인 문의 또는 공식 상담 예약 채널을 통해 안내를 받으세요.',
+              '각 대학 입학처 상담 안내 페이지 확인 예정'
+            ),
+          },
+        ],
+      },
+      {
+        id: 'sec-03',
+        code: '03',
+        eyebrow: 'CAREER / 03',
+        title: '진로·직업',
+        subtitle: '대학 진학 이외에도 다양한 선택지가 있어요.',
+        quickDesc: '대학 진학 이외에도 다양한 선택지',
+        quickTint: {
+          cardBg: 'bg-[#f1f9ee]',
+          cardBorder: 'border-[#cde6c4]',
+          iconBg: 'bg-[#d9eed1]',
+          iconText: 'text-[#3b6e2c]',
+          iconPath: 'M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z',
+        },
+        bandClass: 'section-band-ivory',
+        notice: null,
+        cards: [
+          {
+            id: 'career-exp',
+            title: '직업 체험',
+            summary: '일을 직접 경험하고 관심 분야를 탐색해요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '다양한 직무와 현장을 미리 경험하며 적성과 흥미를 확인해 볼 수 있는 체험 기회를 살펴보는 항목입니다.',
+              '진로를 탐색 중인 청소년 및 청년 대상 프로그램별 운영 기준을 확인하세요.',
+              '관심 직군의 체험 프로그램 일정을 확인하고 사전 신청 또는 참여 절차를 따르세요.',
+              '진로체험 및 청소년 지원 플랫폼 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'career-edu',
+            title: '직업 교육',
+            summary: '직업 훈련과 교육기관을 살펴봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '실무 기술 습득과 직무 역량 강화를 돕는 직업훈련 과정 및 교육기관 정보를 확인하는 항목입니다.',
+              '연령 및 교육 과정별 참여 요건은 각 훈련기관의 모집 공고를 기준으로 확인하세요.',
+              '희망 분야의 교육 과정 기간·수강 조건·모집 일정을 확인한 뒤 신청하세요.',
+              '공식 직업훈련 및 청소년 자립·직업 교육 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'career-cert',
+            title: '자격증',
+            summary: '관심 분야의 자격 정보와 취득 과정을 찾아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '국가자격·민간자격 등 진로와 연계할 수 있는 자격 정보와 응시·취득 절차를 살펴보는 항목입니다.',
+              '자격 종목별 응시자격 제한 여부와 시험 일정을 사전에 확인하세요.',
+              '목표 자격의 시험 일정, 출제 기준, 원서 접수 기간을 확인해 단계별로 준비하세요.',
+              '자격 정보 공식 안내 채널 확인 예정'
+            ),
+          },
+          {
+            id: 'career-job',
+            title: '취업 지원',
+            summary: '청소년 대상 취업 지원 프로그램을 알아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '이력서·면접 코칭, 일자리 연계, 취업 역량 강화 프로그램 등 구직 지원 서비스를 확인하는 항목입니다.',
+              '프로그램별 참여 대상 연령과 조건을 공고에서 확인하세요.',
+              '운영 기관의 프로그램 안내를 확인하고 참여 신청 및 상담을 진행하세요.',
+              '청소년 취업 지원 및 지역 일자리 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'career-counsel',
+            title: '진로 상담',
+            summary: '나에게 맞는 방향을 함께 고민해요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '진로 검사, 1:1 진로 설계 상담 등을 통해 막막함을 덜고 다음 단계를 정리해 보는 항목입니다.',
+              '진로 결정이나 계획 수립에 도움이 필요한 청소년 누구나 이용할 수 있습니다.',
+              '가까운 상담 창구나 온라인 상담 채널을 통해 예약 또는 문의를 진행하세요.',
+              '청소년 진로·상담 지원 기관 안내 확인 예정'
+            ),
+          },
+        ],
+      },
+      {
+        id: 'sec-04',
+        code: '04',
+        eyebrow: 'EXPERIENCE / 04',
+        title: '교육·문화 활동',
+        subtitle: '학교 밖에서도 배움과 경험은 계속될 수 있어요.',
+        quickDesc: '학교 밖에서도 이어지는 배움과 경험',
+        quickTint: {
+          cardBg: 'bg-[#f1f6fb]',
+          cardBorder: 'border-[#cbdced]',
+          iconBg: 'bg-[#dae8f6]',
+          iconText: 'text-[#2c5d8f]',
+          iconPath: 'M12 3a9 9 0 000 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm3 4a1.5 1.5 0 110-3 1.5 1.5 0 010 3z',
+        },
+        bandClass: 'section-band-sage',
+        notice: {
+          title: '꼭 확인해 주세요',
+          body: '무료 또는 저비용 프로그램을 우선 찾아볼 수 있도록 구성한 안내 항목입니다. 실제 비용과 참여 조건은 프로그램별 공식 안내를 확인하세요.',
+        },
+        cards: [
+          {
+            id: 'exp-online',
+            title: '온라인 교육',
+            summary: '관심 주제를 온라인에서 배워봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '디지털·언어·교양·실무 등 다양한 주제를 시간과 장소에 구애받지 않고 온라인으로 학습하는 자원을 살펴보는 항목입니다.',
+              '플랫폼별 가입 및 수강 대상 기준을 확인한 뒤 이용할 수 있습니다.',
+              '관심 분야 강좌를 검색해 수강 신청 또는 자율 학습을 시작해 보세요.',
+              '공식 온라인 교육 플랫폼 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'exp-culture',
+            title: '문화예술',
+            summary: '지역의 문화예술 활동과 체험을 찾아봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '전시·공연 관람, 창작 워크숍, 지역 문화시설 프로그램 등 문화예술 체험 기회를 안내하는 항목입니다.',
+              '프로그램별 연령 제한, 예매 방식, 무료/할인 대상 여부를 공식 공고에서 확인하세요.',
+              '지역 문화센터·기관 공고를 확인한 뒤 사전 신청 또는 현장 안내에 따라 참여하세요.',
+              '지역 문화예술 및 청소년 활동 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'exp-reading',
+            title: '독서·창작',
+            summary: '읽고 만들고 표현하는 경험을 넓혀봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '독서 모임, 글쓰기·드로잉·미디어 제작 등 자신의 생각을 표현하고 기록하는 창작 활동을 살펴보는 항목입니다.',
+              '모집 대상과 정원은 각 도서관·창작 프로그램 공고를 기준으로 확인하세요.',
+              '관심 있는 프로그램의 모집 일정을 확인하고 신청 절차를 진행하세요.',
+              '도서관 및 청소년 창작 활동 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'exp-external',
+            title: '대외활동',
+            summary: '청소년 대상 공모전과 활동을 살펴봐요',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '서포터즈, 봉사·참여 활동, 아이디어·창작 공모전 등 외부 활동 기회를 탐색하는 항목입니다.',
+              '주최 기관별 참가 자격(연령, 개인/팀 여부 등)을 모집요강에서 꼭 확인하세요.',
+              '활동 기간과 접수 마감일을 확인한 뒤 제출 양식에 맞춰 지원하세요.',
+              '청소년 활동 및 공모전 공식 공고 확인 예정'
+            ),
+          },
+        ],
+      },
+      {
+        id: 'sec-05',
+        code: '05',
+        eyebrow: 'SUPPORT / 05',
+        title: '지원·상담',
+        subtitle: '혼자 해결하지 않아도 괜찮아요.',
+        quickDesc: '도움이 필요할 때 이용할 수 있는 기관',
+        quickTint: {
+          cardBg: 'bg-[#faf2f6]',
+          cardBorder: 'border-[#edd2df]',
+          iconBg: 'bg-[#f5dce8]',
+          iconText: 'text-[#8c3b62]',
+          iconPath: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+        },
+        bandClass: 'section-band-ivory',
+        notice: null,
+        cards: [
+          {
+            id: 'sup-dream',
+            title: '꿈드림',
+            summary: '학교 밖 청소년의 학업·진로·자립 지원',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '학교 밖 청소년이 건강하게 성장하고 자립할 수 있도록 상담, 학업 지원, 직업체험·취업 지원, 건강검진 등을 연계하는 지원센터 안내 항목입니다.',
+              '학교 밖 청소년 및 관련 지원이 필요한 대상자는 가까운 센터를 통해 이용 가능 여부를 확인할 수 있습니다.',
+              '거주 지역 학교밖청소년지원센터(꿈드림) 문의 또는 방문·온라인 상담을 통해 안내받으세요.',
+              '학교밖청소년지원센터(꿈드림) 공식 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'sup-1388',
+            title: '청소년상담전화 1388',
+            summary: '청소년 상담 및 지원 연결',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '학업·관계·진로·정서 등 다양한 고민을 상담하고 필요한 기관이나 긴급 지원과 연결해 주는 상담 채널 안내 항목입니다.',
+              '도움이 필요한 청소년과 보호자 등 관련 상담 수요자가 이용할 수 있습니다.',
+              '운영 시간 및 전화·문자·온라인 등 지원되는 상담 창구를 확인해 연락해 보세요.',
+              '청소년상담복지개발원 및 1388 공식 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'sup-local',
+            title: '지역별 청소년 지원기관',
+            summary: '거주 지역의 지원기관을 찾아보기',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '시·군·구 단위로 운영되는 청소년수련관, 청소년상담복지센터, 학교밖청소년지원센터 등 지역 기관을 찾는 항목입니다.',
+              '거주지 또는 생활권 기준으로 이용 가능한 기관과 프로그램 대상 요건을 확인하세요.',
+              '현재 거주 중인 시·도 및 시·군·구 기준 기관 목록을 확인한 뒤 문의하세요.',
+              '지역별 청소년 지원기관 공식 안내 확인 예정'
+            ),
+          },
+          {
+            id: 'sup-health',
+            title: '건강·심리 상담기관',
+            summary: '건강 및 심리 상담 관련 기관 살펴보기',
+            defaultOpen: false,
+            linkUrl: '',
+            linkLabel: '',
+            sourceText: '공식 출처: 해당 기관의 공식 자료 입력 예정',
+            lastCheckedText: '마지막 확인 날짜: 확인 후 입력 예정',
+            qaItems: makeDefaultQaItems(
+              '마음 건강, 스트레스, 신체 건강검진 및 전문 심리 상담과 연계할 수 있는 기관 정보를 살펴보는 항목입니다.',
+              '기관별 상담 대상 연령 및 지원 방식(예약제, 연계 지원 등)을 확인하세요.',
+              '필요한 지원 영역(심리상담·의료/검진 연계 등)을 정해 해당 기관의 안내 절차에 따라 신청하세요.',
+              '건강·심리 지원 공식 기관 안내 확인 예정'
+            ),
+          },
+        ],
+      },
+    ];
+
+    let pageSectionsState = [];
+
+    function normalizeSavedQaItems(savedCard, fallbackItems) {
+      if (Array.isArray(savedCard.qaItems) && savedCard.qaItems.length > 0) {
+        return savedCard.qaItems
+          .filter((item) => item && typeof item === 'object')
+          .map((item, idx) => ({
+            id: typeof item.id === 'string' && item.id ? item.id : `q-saved-${idx}`,
+            question: typeof item.question === 'string' ? item.question : '',
+            answer: typeof item.answer === 'string' ? item.answer : '',
+          }));
+      }
+
+      if (savedCard.details && typeof savedCard.details === 'object') {
+        return [
+          { id: 'q-what', question: '어떤 제도인가요?', answer: savedCard.details.whatIsIt ?? fallbackItems[0]?.answer ?? '' },
+          { id: 'q-who', question: '누가 이용할 수 있나요?', answer: savedCard.details.whoCanUse ?? fallbackItems[1]?.answer ?? '' },
+          { id: 'q-how', question: '어떻게 신청하거나 확인하나요?', answer: savedCard.details.howToApply ?? fallbackItems[2]?.answer ?? '' },
+          { id: 'q-where', question: '어디에서 자세히 확인하나요?', answer: savedCard.details.whereToCheck ?? fallbackItems[3]?.answer ?? '' },
+        ];
+      }
+
+      return fallbackItems;
+    }
+
+    function loadSectionsState() {
+      const base = JSON.parse(JSON.stringify(DEFAULT_PAGE_SECTIONS));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const savedMap = JSON.parse(raw);
+        if (!savedMap || typeof savedMap !== 'object') return base;
+
+        base.forEach((sec) => {
+          sec.cards.forEach((card) => {
+            const savedCard = savedMap[card.id];
+            if (savedCard && typeof savedCard === 'object') {
+              if (typeof savedCard.title === 'string') card.title = savedCard.title;
+              if (typeof savedCard.summary === 'string') card.summary = savedCard.summary;
+              if (typeof savedCard.linkUrl === 'string') card.linkUrl = savedCard.linkUrl;
+              if (typeof savedCard.linkLabel === 'string') card.linkLabel = savedCard.linkLabel;
+              if (typeof savedCard.sourceText === 'string') card.sourceText = savedCard.sourceText;
+              if (typeof savedCard.lastCheckedText === 'string') card.lastCheckedText = savedCard.lastCheckedText;
+              card.qaItems = normalizeSavedQaItems(savedCard, card.qaItems);
+            }
+          });
+        });
+      } catch (err) {
+        console.warn('저장된 데이터를 불러오지 못해 기본값을 사용합니다:', err);
+      }
+      return base;
+    }
+
+    function saveSectionsState(statusMessage = '저장됨') {
+      if (!isAdminAuthenticated) return;
+      try {
+        const compactMap = {};
+        pageSectionsState.forEach((sec) => {
+          sec.cards.forEach((card) => {
+            compactMap[card.id] = {
+              title: card.title,
+              summary: card.summary,
+              linkUrl: card.linkUrl || '',
+              linkLabel: card.linkLabel || '',
+              sourceText: card.sourceText || '공식 출처: 해당 기관의 공식 자료 입력 예정',
+              lastCheckedText: card.lastCheckedText || '마지막 확인 날짜: 확인 후 입력 예정',
+              qaItems: Array.isArray(card.qaItems)
+                ? card.qaItems.map((q) => ({
+                    id: q.id,
+                    question: q.question,
+                    answer: q.answer,
+                  }))
+                : [],
+            };
+          });
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(compactMap));
+        const statusEl = document.getElementById('save-status-text');
+        if (statusEl) statusEl.textContent = statusMessage;
+      } catch (err) {
+        console.error('로컬 저장 중 오류 발생:', err);
+      }
+    }
+
+    function resetAllCustomizations() {
+      if (!isAdminAuthenticated) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.warn('로컬 스토리지 초기화 실패:', err);
+      }
+      pageSectionsState = JSON.parse(JSON.stringify(DEFAULT_PAGE_SECTIONS));
+      reRenderAll(true);
+    }
+
+    function normalizeNavigationUrl(rawUrl) {
+      const trimmed = (rawUrl || '').trim();
+      if (!trimmed) return { valid: false, href: '', external: false };
+
+      if (trimmed.startsWith('#') || trimmed.startsWith('/')) {
+        return { valid: true, href: trimmed, external: false };
+      }
+
+      const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+      try {
+        const parsed = new URL(withScheme);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return { valid: true, href: parsed.toString(), external: true };
+        }
+      } catch (_) {
+        return { valid: false, href: '', external: false };
+      }
+      return { valid: false, href: '', external: false };
+    }
+
+    function openAdminModal(targetCardId = null) {
+      pendingTargetCardId = targetCardId;
+      const modal = document.getElementById('admin-modal');
+      const input = document.getElementById('admin-password-input');
+      const errorEl = document.getElementById('admin-auth-error');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 20);
+      }
+    }
+
+    function closeAdminModal() {
+      pendingTargetCardId = null;
+      const modal = document.getElementById('admin-modal');
+      const errorEl = document.getElementById('admin-auth-error');
+      if (errorEl) errorEl.classList.add('hidden');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function applyAdminAuthentication(authenticated, autoEnterEdit = false, targetCardId = null) {
+      isAdminAuthenticated = Boolean(authenticated);
+      try {
+        if (isAdminAuthenticated) {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+        } else {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        }
+      } catch (_) {}
+
+      const authBtn = document.getElementById('admin-auth-btn');
+      const editBtn = document.getElementById('edit-mode-btn');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+
+      if (isAdminAuthenticated) {
+        if (authBtn) authBtn.classList.add('hidden');
+        if (editBtn) editBtn.classList.remove('hidden');
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
+        setEditMode(autoEnterEdit, targetCardId);
+      } else {
+        isEditMode = false;
+        activeEditCardId = null;
+        if (authBtn) authBtn.classList.remove('hidden');
+        if (editBtn) editBtn.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
+        const resetBtn = document.getElementById('reset-data-btn');
+        const banner = document.getElementById('edit-banner');
+        if (resetBtn) resetBtn.classList.add('hidden');
+        if (banner) banner.classList.add('hidden');
+        renderNumberedSections(null);
+      }
+    }
+
+    function setEditMode(enabled, targetCardId = null) {
+      if (enabled && !isAdminAuthenticated) {
+        openAdminModal(targetCardId);
+        return;
+      }
+
+      isEditMode = Boolean(enabled) && isAdminAuthenticated;
+      activeEditCardId = isEditMode ? targetCardId : null;
+
+      const btn = document.getElementById('edit-mode-btn');
+      const icon = document.getElementById('edit-mode-icon');
+      const label = document.getElementById('edit-mode-label');
+      const resetBtn = document.getElementById('reset-data-btn');
+      const banner = document.getElementById('edit-banner');
+
+      if (btn && icon && label) {
+        btn.setAttribute('aria-pressed', String(isEditMode));
+        if (isEditMode) {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-full bg-sage px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+          icon.textContent = '✓';
+          label.textContent = '저장 완료';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 rounded-full border border-sage-border bg-sage-soft px-3.5 py-1.5 text-xs font-bold text-sage transition hover:bg-sage-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+          icon.textContent = '✎';
+          label.textContent = '내용 수정';
+        }
+      }
+
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !isEditMode);
+      }
+      if (banner) {
+        banner.classList.toggle('hidden', !isEditMode);
+      }
+
+      if (!isEditMode && isAdminAuthenticated) {
+        saveSectionsState('저장됨');
+      }
+
+      renderNumberedSections(targetCardId);
+    }
+
+    function renderNumberedSections(forceOpenCardId = null) {
+      const container = document.getElementById('sections-container');
+      if (!container) return;
+
+      const openPanelIds = new Set();
+      container.querySelectorAll('.detail-panel.is-open').forEach((el) => {
+        openPanelIds.add(el.id);
+      });
+
+      container.innerHTML = '';
+
+      pageSectionsState.forEach((sec) => {
+        const sectionEl = document.createElement('section');
+        sectionEl.id = sec.id;
+        sectionEl.setAttribute('aria-labelledby', `heading-${sec.code}`);
+        sectionEl.className = `relative overflow-hidden border-b border-black/5 py-16 sm:py-20 ${sec.bandClass}`;
+
+        const watermark = document.createElement('span');
+        watermark.setAttribute('aria-hidden', 'true');
+        watermark.className = 'pointer-events-none select-none absolute right-4 top-6 text-6xl font-extrabold leading-none tracking-tight text-sage-watermark/35 sm:right-8 sm:top-10 sm:text-8xl';
+        watermark.textContent = sec.code;
+
+        const inner = document.createElement('div');
+        inner.className = 'relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8';
+
+        const eyebrow = document.createElement('p');
+        eyebrow.className = 'mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-sage';
+        eyebrow.textContent = sec.eyebrow;
+
+        const heading = document.createElement('h2');
+        heading.id = `heading-${sec.code}`;
+        heading.className = 'text-2xl font-extrabold tracking-tight text-ink sm:text-3xl';
+        heading.textContent = sec.title;
+
+        const subtitle = document.createElement('p');
+        subtitle.className = 'mt-2 text-sm text-ink-muted sm:text-[15px]';
+        subtitle.textContent = sec.subtitle;
+
+        inner.append(eyebrow, heading, subtitle);
+
+        if (sec.notice) {
+          const noticeBox = document.createElement('div');
+          noticeBox.className = 'mt-6 rounded-2xl border border-sage-border bg-sage-soft px-4 py-3.5 sm:px-5 sm:py-4';
+
+          const noticeTitle = document.createElement('p');
+          noticeTitle.className = 'text-xs font-extrabold text-sage-dark sm:text-[13px]';
+          noticeTitle.textContent = sec.notice.title;
+
+          const noticeBody = document.createElement('p');
+          noticeBody.className = 'mt-1 text-xs leading-relaxed text-ink-body sm:text-[13px]';
+          noticeBody.textContent = sec.notice.body;
+
+          noticeBox.append(noticeTitle, noticeBody);
+          inner.appendChild(noticeBox);
+        }
+
+        const cardGrid = document.createElement('div');
+        cardGrid.className = 'mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-2';
+
+        sec.cards.forEach((card) => {
+          const panelId = `panel-${card.id}`;
+          const shouldBeOpen =
+            forceOpenCardId === card.id ||
+            (openPanelIds.size > 0 ? openPanelIds.has(panelId) : Boolean(card.defaultOpen));
+          cardGrid.appendChild(createInteractiveCard(card, shouldBeOpen));
+        });
+
+        inner.appendChild(cardGrid);
+        sectionEl.append(watermark, inner);
+        container.appendChild(sectionEl);
+      });
+    }
+
+    function createSvgIcon(pathData, extraClasses = 'h-5 w-5') {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', extraClasses);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', pathData);
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function renderQuickTopicCards() {
+      const grid = document.getElementById('quick-topic-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      pageSectionsState.forEach((sec) => {
+        const link = document.createElement('a');
+        link.href = `#${sec.id}`;
+        link.className = `group flex flex-col justify-between rounded-2xl border ${sec.quickTint.cardBorder} ${sec.quickTint.cardBg} p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-cardHover focus:outline-none focus-visible:ring-2 focus-visible:ring-sage`;
+
+        const topWrap = document.createElement('div');
+
+        const badge = document.createElement('div');
+        badge.className = `mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl ${sec.quickTint.iconBg} ${sec.quickTint.iconText}`;
+        badge.appendChild(createSvgIcon(sec.quickTint.iconPath, 'h-5 w-5'));
+
+        const title = document.createElement('h3');
+        title.className = 'mb-1.5 text-base font-extrabold text-ink';
+        title.textContent = sec.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'text-xs leading-relaxed text-ink-muted';
+        desc.textContent = sec.quickDesc;
+
+        topWrap.append(badge, title, desc);
+
+        const cta = document.createElement('span');
+        cta.className = 'mt-5 inline-flex items-center gap-1 text-xs font-bold text-sage transition group-hover:translate-x-0.5';
+        cta.innerHTML = '살펴보기 <span aria-hidden="true">↗</span>';
+
+        link.append(topWrap, cta);
+        grid.appendChild(link);
+      });
+    }
+
+    function buildFieldInput({ label, value, multiline = false, placeholder = '', onChange }) {
+      const wrapper = document.createElement('div');
+      const lbl = document.createElement('label');
+      lbl.className = 'mb-1 block text-[11px] font-bold text-ink-body';
+      lbl.textContent = label;
+
+      const inputEl = multiline
+        ? document.createElement('textarea')
+        : document.createElement('input');
+
+      if (!multiline) {
+        inputEl.type = 'text';
+      } else {
+        inputEl.rows = 2;
+      }
+
+      inputEl.value = value || '';
+      inputEl.placeholder = placeholder;
+      inputEl.className = 'w-full rounded-xl border border-sage-border bg-white px-3 py-2 text-xs leading-relaxed text-ink transition focus:border-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage/30 sm:text-[13px]';
+
+      inputEl.addEventListener('input', (e) => {
+        if (!isAdminAuthenticated) return;
+        onChange(e.target.value);
+        saveSectionsState('수정 내용 저장됨');
+      });
+
+      wrapper.append(lbl, inputEl);
+      return wrapper;
+    }
+
+    function createInteractiveCard(card, isInitiallyOpen = false) {
+      const canEditCard = isEditMode && isAdminAuthenticated;
+      const panelId = `panel-${card.id}`;
+      const navInfo = normalizeNavigationUrl(card.linkUrl);
+
+      const article = document.createElement('article');
+      article.className = `flex flex-col justify-between rounded-2xl border ${
+        canEditCard ? 'border-sage/50 ring-1 ring-sage/20' : 'border-black/[0.06]'
+      } bg-white p-5 shadow-card transition duration-200 hover:shadow-cardHover sm:p-6`;
+
+      const headerRow = document.createElement('div');
+      headerRow.className = 'flex items-start justify-between gap-3';
+
+      const textCol = document.createElement('div');
+      textCol.className = 'min-w-0 flex-1';
+
+      if (canEditCard) {
+        const headerInputs = document.createElement('div');
+        headerInputs.className = 'space-y-2.5';
+        headerInputs.append(
+          buildFieldInput({
+            label: '카드 제목',
+            value: card.title,
+            placeholder: '항목 제목을 입력하세요',
+            onChange: (val) => {
+              card.title = val;
+            },
+          }),
+          buildFieldInput({
+            label: '카드 요약 설명',
+            value: card.summary,
+            placeholder: '간단한 설명을 입력하세요',
+            onChange: (val) => {
+              card.summary = val;
+            },
+          })
+        );
+        textCol.appendChild(headerInputs);
+      } else {
+        const title = document.createElement('h3');
+        title.className = 'text-lg font-extrabold tracking-tight text-ink';
+        title.textContent = card.title;
+
+        const summary = document.createElement('p');
+        summary.className = 'mt-1.5 text-sm leading-relaxed text-ink-muted';
+        summary.textContent = card.summary;
+
+        textCol.append(title, summary);
+      }
+
+      const rightActions = document.createElement('div');
+      rightActions.className = 'flex shrink-0 items-center gap-1.5';
+
+      if (isAdminAuthenticated && !canEditCard) {
+        const quickEditBtn = document.createElement('button');
+        quickEditBtn.type = 'button';
+        quickEditBtn.title = `${card.title} 내용 및 링크 수정`;
+        quickEditBtn.setAttribute('aria-label', `${card.title} 내용 및 링크 수정`);
+        quickEditBtn.className = 'inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-bold text-ink-muted transition hover:border-sage-border hover:bg-sage-soft hover:text-sage focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+        quickEditBtn.textContent = '✎';
+        quickEditBtn.addEventListener('click', () => {
+          setEditMode(true, card.id);
+        });
+        rightActions.appendChild(quickEditBtn);
+      }
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.setAttribute('aria-expanded', String(isInitiallyOpen));
+      toggleBtn.setAttribute('aria-controls', panelId);
+      toggleBtn.className = 'inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sage-border bg-sage-soft px-3.5 py-1.5 text-xs font-bold text-sage transition hover:bg-sage-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = '자세히 보기';
+
+      const signSpan = document.createElement('span');
+      signSpan.setAttribute('aria-hidden', 'true');
+      signSpan.className = 'text-sm leading-none font-extrabold';
+      signSpan.textContent = isInitiallyOpen ? '−' : '+';
+
+      toggleBtn.append(labelSpan, signSpan);
+      rightActions.appendChild(toggleBtn);
+      headerRow.append(textCol, rightActions);
+
+      const panelOuter = document.createElement('div');
+      panelOuter.id = panelId;
+      panelOuter.className = `detail-panel ${isInitiallyOpen ? 'is-open' : ''}`;
+      panelOuter.setAttribute('role', 'region');
+      panelOuter.setAttribute('aria-label', `${card.title} 상세 안내`);
+
+      const panelInner = document.createElement('div');
+      panelInner.className = 'detail-panel-inner';
+
+      const contentBox = document.createElement('div');
+      contentBox.className = 'mt-5 border-t border-slate-100 pt-5 space-y-4 text-sm';
+
+      if (!Array.isArray(card.qaItems)) {
+        card.qaItems = [];
+      }
+
+      if (canEditCard) {
+        const qaEditorGroup = document.createElement('div');
+        qaEditorGroup.className = 'space-y-3';
+
+        const qaHeader = document.createElement('div');
+        qaHeader.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const qaHeading = document.createElement('span');
+        qaHeading.className = 'text-xs font-extrabold text-sage-dark';
+        qaHeading.textContent = '질문 및 답변 항목 수정';
+
+        const addQaBtn = document.createElement('button');
+        addQaBtn.type = 'button';
+        addQaBtn.className = 'inline-flex items-center gap-1 rounded-full border border-sage-border bg-sage-soft px-3 py-1 text-[11px] font-bold text-sage transition hover:bg-sage-tint focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+        addQaBtn.innerHTML = '<span aria-hidden="true">+</span><span>질문 추가</span>';
+        addQaBtn.addEventListener('click', () => {
+          if (!isAdminAuthenticated) return;
+          card.qaItems.push({
+            id: generateQuestionId(),
+            question: '새 질문을 입력하세요?',
+            answer: '답변 내용을 입력하세요.',
+          });
+          saveSectionsState('질문 추가됨');
+          renderNumberedSections(card.id);
+        });
+
+        qaHeader.append(qaHeading, addQaBtn);
+        qaEditorGroup.appendChild(qaHeader);
+
+        card.qaItems.forEach((qaItem, idx) => {
+          const itemCard = document.createElement('div');
+          itemCard.className = 'rounded-xl border border-slate-200/90 bg-[#fafbf9] p-3 space-y-2.5';
+
+          const itemTopBar = document.createElement('div');
+          itemTopBar.className = 'flex items-center justify-between gap-2';
+
+          const badge = document.createElement('span');
+          badge.className = 'text-[11px] font-bold text-ink-muted';
+          badge.textContent = `질문 ${idx + 1}`;
+
+          const itemControls = document.createElement('div');
+          itemControls.className = 'flex items-center gap-1';
+
+          const moveUpBtn = document.createElement('button');
+          moveUpBtn.type = 'button';
+          moveUpBtn.disabled = idx === 0;
+          moveUpBtn.title = '질문 위로 이동';
+          moveUpBtn.setAttribute('aria-label', `${idx + 1}번째 질문 위로 이동`);
+          moveUpBtn.className = 'rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-ink-body transition hover:bg-sage-soft disabled:cursor-not-allowed disabled:opacity-40';
+          moveUpBtn.textContent = '↑';
+          moveUpBtn.addEventListener('click', () => {
+            if (!isAdminAuthenticated || idx <= 0) return;
+            const temp = card.qaItems[idx - 1];
+            card.qaItems[idx - 1] = card.qaItems[idx];
+            card.qaItems[idx] = temp;
+            saveSectionsState('질문 순서 저장됨');
+            renderNumberedSections(card.id);
+          });
+
+          const moveDownBtn = document.createElement('button');
+          moveDownBtn.type = 'button';
+          moveDownBtn.disabled = idx === card.qaItems.length - 1;
+          moveDownBtn.title = '질문 아래로 이동';
+          moveDownBtn.setAttribute('aria-label', `${idx + 1}번째 질문 아래로 이동`);
+          moveDownBtn.className = 'rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-bold text-ink-body transition hover:bg-sage-soft disabled:cursor-not-allowed disabled:opacity-40';
+          moveDownBtn.textContent = '↓';
+          moveDownBtn.addEventListener('click', () => {
+            if (!isAdminAuthenticated || idx >= card.qaItems.length - 1) return;
+            const temp = card.qaItems[idx + 1];
+            card.qaItems[idx + 1] = card.qaItems[idx];
+            card.qaItems[idx] = temp;
+            saveSectionsState('질문 순서 저장됨');
+            renderNumberedSections(card.id);
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.title = '질문 삭제';
+          removeBtn.setAttribute('aria-label', `${qaItem.question || `${idx + 1}번째 질문`} 삭제`);
+          removeBtn.className = 'rounded-lg border border-rose-200 bg-white px-2 py-0.5 text-[11px] font-bold text-rose-600 transition hover:bg-rose-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300';
+          removeBtn.textContent = '삭제';
+          removeBtn.addEventListener('click', () => {
+            if (!isAdminAuthenticated) return;
+            card.qaItems.splice(idx, 1);
+            saveSectionsState('질문 삭제됨');
+            renderNumberedSections(card.id);
+          });
+
+          itemControls.append(moveUpBtn, moveDownBtn, removeBtn);
+          itemTopBar.append(badge, itemControls);
+
+          itemCard.append(
+            itemTopBar,
+            buildFieldInput({
+              label: '질문 제목 (예: 누가 이용할 수 있나요?)',
+              value: qaItem.question,
+              placeholder: '질문을 자유롭게 입력하세요',
+              onChange: (val) => {
+                qaItem.question = val;
+              },
+            }),
+            buildFieldInput({
+              label: '답변 내용',
+              value: qaItem.answer,
+              multiline: true,
+              placeholder: '답변 내용을 입력하세요',
+              onChange: (val) => {
+                qaItem.answer = val;
+              },
+            })
+          );
+
+          qaEditorGroup.appendChild(itemCard);
+        });
+
+        contentBox.appendChild(qaEditorGroup);
+      } else {
+        card.qaItems.forEach((qaItem) => {
+          const block = document.createElement('div');
+          const qEl = document.createElement('h4');
+          qEl.className = 'text-xs font-bold text-ink sm:text-[13px]';
+          qEl.textContent = qaItem.question;
+
+          const aEl = document.createElement('p');
+          aEl.className = 'mt-1 text-xs leading-relaxed text-ink-muted sm:text-[13.5px]';
+          aEl.textContent = qaItem.answer;
+
+          block.append(qEl, aEl);
+          contentBox.appendChild(block);
+        });
+      }
+
+      const actionWrap = document.createElement('div');
+      actionWrap.className = 'space-y-2.5 pt-1';
+
+      if (canEditCard) {
+        const linkEditorBox = document.createElement('div');
+        linkEditorBox.className = 'rounded-xl border border-sage-border bg-[#f7fbf9] p-3.5 space-y-2.5';
+
+        const linkHeading = document.createElement('p');
+        linkHeading.className = 'text-xs font-extrabold text-sage-dark';
+        linkHeading.textContent = '클릭 시 이동할 링크 설정';
+
+        linkEditorBox.append(
+          linkHeading,
+          buildFieldInput({
+            label: '이동할 주소 (URL)',
+            value: card.linkUrl,
+            placeholder: '예: https://www.gov.kr 또는 https://example.com',
+            onChange: (val) => {
+              card.linkUrl = val;
+            },
+          }),
+          buildFieldInput({
+            label: '버튼 문구 (비워두면 링크 설정 시 "공식 사이트 바로가기"로 표시)',
+            value: card.linkLabel,
+            placeholder: '예: 공식 사이트 바로가기 / 신청 페이지 열기',
+            onChange: (val) => {
+              card.linkLabel = val;
+            },
+          })
+        );
+        actionWrap.appendChild(linkEditorBox);
+      } else {
+        const resolvedLabel = navInfo.valid
+          ? (card.linkLabel && card.linkLabel.trim()) || '공식 사이트 바로가기'
+          : '공식 사이트 연결 준비 중';
+
+        const actionRow = document.createElement('div');
+        actionRow.className = 'flex flex-wrap items-center gap-2';
+
+        if (navInfo.valid) {
+          const navLink = document.createElement('a');
+          navLink.href = navInfo.href;
+          if (navInfo.external) {
+            navLink.target = '_blank';
+            navLink.rel = 'noopener noreferrer';
+          }
+          navLink.className = 'inline-flex items-center gap-1.5 rounded-xl bg-sage px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-sage-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2';
+          navLink.innerHTML = `<span aria-hidden="true">↗</span><span>${escapeHtml(resolvedLabel)}</span>`;
+          actionRow.appendChild(navLink);
+        } else {
+          const disabledBtn = document.createElement('button');
+          disabledBtn.type = 'button';
+          disabledBtn.disabled = true;
+          disabledBtn.setAttribute('aria-disabled', 'true');
+          disabledBtn.className = 'inline-flex cursor-not-allowed items-center gap-1.5 rounded-xl border border-sage-border bg-[#f4f7f5] px-4 py-2.5 text-xs font-semibold text-ink-muted opacity-85';
+          disabledBtn.innerHTML = `<span aria-hidden="true">↗</span><span>${escapeHtml(resolvedLabel)}</span>`;
+          actionRow.appendChild(disabledBtn);
+
+          if (isAdminAuthenticated) {
+            const setLinkShortcut = document.createElement('button');
+            setLinkShortcut.type = 'button';
+            setLinkShortcut.className = 'inline-flex items-center gap-1 rounded-xl border border-transparent px-2.5 py-2 text-xs font-semibold text-sage underline-offset-4 transition hover:bg-sage-soft hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+            setLinkShortcut.textContent = '링크 연결하기';
+            setLinkShortcut.addEventListener('click', () => {
+              setEditMode(true, card.id);
+            });
+            actionRow.appendChild(setLinkShortcut);
+          }
+        }
+
+        actionWrap.appendChild(actionRow);
+      }
+
+      contentBox.appendChild(actionWrap);
+
+      const metaBox = document.createElement('div');
+      metaBox.className = 'border-t border-dashed border-slate-200 pt-3.5 text-[11px] leading-relaxed text-ink-muted space-y-2';
+
+      if (canEditCard) {
+        metaBox.append(
+          buildFieldInput({
+            label: '공식 출처 문구',
+            value: card.sourceText,
+            placeholder: '공식 출처: ...',
+            onChange: (val) => {
+              card.sourceText = val;
+            },
+          }),
+          buildFieldInput({
+            label: '마지막 확인 날짜 문구',
+            value: card.lastCheckedText,
+            placeholder: '마지막 확인 날짜: ...',
+            onChange: (val) => {
+              card.lastCheckedText = val;
+            },
+          })
+        );
+      } else {
+        const sourceLine = document.createElement('p');
+        sourceLine.textContent = card.sourceText || '공식 출처: 해당 기관의 공식 자료 입력 예정';
+
+        const dateLine = document.createElement('p');
+        dateLine.textContent = card.lastCheckedText || '마지막 확인 날짜: 확인 후 입력 예정';
+
+        metaBox.append(sourceLine, dateLine);
+      }
+
+      contentBox.appendChild(metaBox);
+
+      panelInner.appendChild(contentBox);
+      panelOuter.appendChild(panelInner);
+
+      toggleBtn.addEventListener('click', () => {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        const nextState = !expanded;
+        toggleBtn.setAttribute('aria-expanded', String(nextState));
+        signSpan.textContent = nextState ? '−' : '+';
+        panelOuter.classList.toggle('is-open', nextState);
+      });
+
+      article.append(headerRow, panelOuter);
+      return article;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function reRenderAll(forceOpenFirstCard = false) {
+      renderQuickTopicCards();
+      renderNumberedSections(forceOpenFirstCard ? 'ged-application' : activeEditCardId);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        pageSectionsState = loadSectionsState();
+        renderQuickTopicCards();
+
+        let restoredAdmin = false;
+        try {
+          restoredAdmin = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+        } catch (_) {}
+
+        applyAdminAuthentication(restoredAdmin, false, null);
+
+        const authBtn = document.getElementById('admin-auth-btn');
+        if (authBtn) {
+          authBtn.addEventListener('click', () => openAdminModal(null));
+        }
+
+        const closeBtn = document.getElementById('admin-modal-close');
+        const cancelBtn = document.getElementById('admin-modal-cancel');
+        const modal = document.getElementById('admin-modal');
+        if (closeBtn) closeBtn.addEventListener('click', closeAdminModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeAdminModal);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeAdminModal();
+          });
+        }
+
+        const authForm = document.getElementById('admin-auth-form');
+        if (authForm) {
+          authForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('admin-password-input');
+            const errorEl = document.getElementById('admin-auth-error');
+            const entered = input ? input.value : '';
+
+            if (entered === ADMIN_PASSCODE) {
+              const targetId = pendingTargetCardId;
+              closeAdminModal();
+              applyAdminAuthentication(true, true, targetId);
+            } else if (errorEl) {
+              errorEl.classList.remove('hidden');
+              if (input) input.focus();
+            }
+          });
+        }
+
+        const editBtn = document.getElementById('edit-mode-btn');
+        if (editBtn) {
+          editBtn.addEventListener('click', () => {
+            if (!isAdminAuthenticated) {
+              openAdminModal(null);
+              return;
+            }
+            setEditMode(!isEditMode, null);
+          });
+        }
+
+        const resetBtn = document.getElementById('reset-data-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            if (!isAdminAuthenticated) return;
+            resetAllCustomizations();
+          });
+        }
+
+        const logoutBtn = document.getElementById('admin-logout-btn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            applyAdminAuthentication(false, false, null);
+          });
+        }
+      } catch (err) {
+        console.error('섹션 렌더링 중 오류가 발생했습니다:', err);
+      }
+    });
+  </script>
+</body>
+</html>
